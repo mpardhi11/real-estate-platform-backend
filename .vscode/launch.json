@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ----------------- Admin User -----------------
+    {
+      "command": "npm run dev",
+      "cwd": "${workspaceFolder}",
+      "name": "Run Dev Mode",
+      "request": "launch",
+      "type": "node-terminal"
+    },
+  ]
+}

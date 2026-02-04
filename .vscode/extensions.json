@@ -1,0 +1,9 @@
+{
+  "recommendations": [
+    "esbenp.prettier-vscode",
+    "streetsidesoftware.code-spell-checker",
+    "firsttris.vscode-jest-runner",
+    "usernamehw.errorlens",
+    "dbaeumer.vscode-eslint"
+  ]
+}
