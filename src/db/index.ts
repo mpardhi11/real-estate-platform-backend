@@ -4,12 +4,7 @@ import { config } from "../config/index.js";
 import * as models from "./models/init-models.js";
 
 const logger = (query: string, timing?: number) => {
-  // eslint-disable-next-line no-console
-  console.log(`Executing query: ${query}`);
-  if (timing !== undefined) {
-    // eslint-disable-next-line no-console
-    console.log(`Query execution time: ${timing} ms`);
-  }
+  console.log(`${query} -- ${timing ?? "N/A"}ms`);
 };
 
 const sq = new sequelize.Sequelize(config.db.name, config.db.user, config.db.password, {
