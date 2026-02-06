@@ -8,7 +8,7 @@ Backend service for the Real Estate Platform built with **Node.js**, **TypeScrip
 
 - **Node.js** (>= 22.x)
 - **TypeScript**
-- **Redis**
+- **Redis** for now redis is commented out but it is a mandatory dependency and will be use in future
 - **Database** PostgreSQL
 - **Nodemon** (development)
 
