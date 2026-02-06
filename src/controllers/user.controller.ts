@@ -17,6 +17,7 @@ export async function signUp(req: Request, res: Response): Promise<Response> {
     await userService.createUserProfile(userId, userProfile, trx);
     await userService.createNotificationSetting(userId, notificationSetting, trx);
     await userService.createUserSubscription(userId, userSubscription, trx);
+    await userService.initializeUserQuota(userId, trx);
     await trx.commit();
 
     const { accessToken, refreshToken } = await authService.generateTokens({ id: userId, email: user.email, roleId: user.roleId });
