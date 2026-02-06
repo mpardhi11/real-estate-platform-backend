@@ -1,0 +1,208 @@
+{
+  "info": {
+    "_postman_id": "b2a028a4-ed8c-4794-9ad9-16af7996d7a1",
+    "name": "RESP API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "20920592",
+    "_collection_link": "https://go.postman.co/collection/20920592-b2a028a4-ed8c-4794-9ad9-16af7996d7a1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Properties",
+      "item": [
+        {
+          "name": "Get Approved Properties",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/api/v1/properties",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create new property",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MTEsImVtYWlsIjoiQ2hlbHNpZTc5QGdtYWlsLmNvbSIsInJvbGVJZCI6MSwiaWF0IjoxNzcwMzQwOTc3LCJleHAiOjE3NzAzNjI1Nzd9.kA2r_JP6dt_8eC8eOeM2pHXC3nGhHMbkDbU58BzfhQs",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sellerId\": 5,\r\n    \"title\": \"3 BHK Flat in Baner\",\r\n    \"type\": \"flat\",\r\n    \"price\": 12500000,\r\n    \"description\": \"Premium 3 BHK flat near Baner IT Park\",\r\n    \"configuration\": {\r\n        \"bedroom\": 3,\r\n        \"bathroom\": 3,\r\n        \"parking\": 2,\r\n        \"areaSqft\": 1450\r\n    },\r\n    \"faq\": [\r\n        {\r\n            \"question\": \"Is lift available?\",\r\n            \"answer\": \"Yes\"\r\n        },\r\n        {\r\n            \"question\": \"Is society gated?\",\r\n            \"answer\": \"Yes\"\r\n        }\r\n    ],\r\n    \"city\": \"Pune\",\r\n    \"locality\": \"Baner\",\r\n    \"state\": \"Maharashtra\",\r\n    \"latitude\": 18.559,\r\n    \"longitude\": 73.786,\r\n    \"amenities\": [\r\n        \"Lift\",\r\n        \"Gym\",\r\n        \"CCTV\",\r\n        \"Security\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/api/v1/properties",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get By Id (UUID)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseURL}}/api/v1/properties/b754ddd6-a06b-435d-b06d-8321fc83209d",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "properties",
+                "b754ddd6-a06b-435d-b06d-8321fc83209d"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "item": [
+        {
+          "name": "signUP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"firstName\":\"{{$randomFirstName}}\",\r\n\"lastName\":\"{{$randomLastName}}\",\r\n\"password\":\"Pass@123\",\r\n\"email\":\"{{$randomEmail}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/api/v1/sign-up",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sign-up"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"password\": \"Pass@123\",\r\n    \"email\": \"Chelsie79@gmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/api/v1/login",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/test",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "test"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/health",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}
