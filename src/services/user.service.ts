@@ -92,3 +92,26 @@ export async function initializeUserQuota(userId: number, trx: Transaction): Pro
     throw new HttpError(500, error?.message || "Error initializing user quota");
   }
 }
+
+export async function getUserById(id: number): Promise<any> {
+  try {
+    const user = (await db.users.findOne({
+      where: { id, deletedAt: null, accountStatus: "active" },
+      include: [
+        {
+          model: db.roles,
+          as: "role",
+          attributes: [],
+        },
+      ],
+      attributes: ["id", "email", "passwordHash", "roleId", "accountStatus", "name", [col("role.name"), "roleName"], [col("role.permissions"), "permissions"]],
+      raw: true,
+      nest: true,
+    })) as any;
+
+    return user;
+  } catch (error) {
+    console.error(`Error fetching user by email: ${error}`);
+    throw new HttpError(500, "Error fetching user by email");
+  }
+}

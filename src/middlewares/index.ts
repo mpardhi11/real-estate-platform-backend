@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { verifyToken } from "../services/auth.service.js";
-import { getToken } from "../services/redis.service.js";
+import { getUserById } from "../services/user.service.js";
 import { AuthenticatedRequest } from "../types/user.types.js";
 
 export function can(module: string, action: string) {
@@ -25,14 +25,15 @@ export async function authenticateUser(req: Request, res: Response, next: NextFu
 
     const token = bearerToken.split(" ")[1];
     const decoded = await verifyToken(token);
-    const key = `user:${decoded?.id ?? ""}:accessToken`;
-    const user = await getToken(key);
+    // const key = `user:${decoded?.id ?? ""}:accessToken`;
+    // const user = await getToken(key);
+    const user = await getUserById(decoded?.id ?? 0);
     if (!user) return res.status(401).json({ status: "error", message: "Unauthorized" });
 
     // Attach user info to the request object for downstream use
 
     req as AuthenticatedRequest;
-    (req as AuthenticatedRequest).user = user.user;
+    (req as AuthenticatedRequest).user = user;
     next();
   } catch (error) {
     console.error("Authentication error:", error);
