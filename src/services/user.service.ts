@@ -73,3 +73,22 @@ export async function getUserPermissions(roleId: number): Promise<any> {
     throw new HttpError(500, "Error fetching user permissions");
   }
 }
+
+export async function decrementUserPostLimit(userId: number, trx: Transaction): Promise<void> {
+  try {
+    const userQuota = await db.userQuotas.findOne({ where: { userId }, transaction: trx, raw: true });
+    await db.userQuotas.update({ remainingPostLimit: userQuota?.remainingPostLimit! - 1 }, { where: { userId }, transaction: trx });
+  } catch (error) {
+    console.error(`Error decrementing user post limit: ${error}`);
+    throw error instanceof HttpError ? error : new HttpError(500, "Error decrementing user post limit");
+  }
+}
+
+export async function initializeUserQuota(userId: number, trx: Transaction): Promise<void> {
+  try {
+    await db.userQuotas.create({ userId, remainingPostLimit: 10, remainingPremiumPostLimit: 2 }, { transaction: trx });
+  } catch (error: any) {
+    console.error(`Error initializing user quota: ${error}`);
+    throw new HttpError(500, error?.message || "Error initializing user quota");
+  }
+}
