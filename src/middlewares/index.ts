@@ -1,18 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import { verifyToken } from "../services/auth.service.js";
 import { getToken } from "../services/redis.service.js";
-
-interface User {
-  role: {
-    permissions: {
-      [module: string]: {
-        [action: string]: boolean;
-      };
-    };
-  };
-}
-
-export type AuthenticatedRequest = Request & { user: any };
+import { AuthenticatedRequest } from "../types/user.types.js";
 
 export function can(module: string, action: string) {
   return (req: AuthenticatedRequest | Request | any, res: Response, next: NextFunction) => {

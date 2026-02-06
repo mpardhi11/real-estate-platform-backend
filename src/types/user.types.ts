@@ -1,3 +1,4 @@
+import { Request } from "express";
 export interface SignUpDTO {
   user: {
     name: string;
@@ -32,3 +33,15 @@ export interface SignUpDTO {
     status: string;
   };
 }
+
+export interface User {
+  role: {
+    permissions: {
+      [module: string]: {
+        [action: string]: boolean;
+      };
+    };
+  };
+}
+
+export type AuthenticatedRequest = Request & { user: any };

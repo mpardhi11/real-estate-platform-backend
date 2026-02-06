@@ -2,10 +2,10 @@ import { Request, Response } from "express";
 import { UUID } from "node:crypto";
 import { sq } from "../db/index.js";
 import { HttpError } from "../errors/index.js";
-import { AuthenticatedRequest } from "../middlewares/index.js";
 import * as propertyService from "../services/properties.service.js";
 import { decrementUserPostLimit } from "../services/user.service.js";
 import { CreatePropertyDTO } from "../types/properties.types.js";
+import { AuthenticatedRequest } from "../types/user.types.js";
 
 export async function getAllApprovedProperties(req: Request, res: Response): Promise<Response> {
   try {

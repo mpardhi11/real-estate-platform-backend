@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import joi from "joi";
 import { db } from "../db/index.js";
-import { AuthenticatedRequest } from "./index.js";
+import { AuthenticatedRequest } from "../types/user.types.js";
 
 export function validateSignUp(req: Request, res: Response, next: NextFunction) {
   const signUpSchema = joi.object({
