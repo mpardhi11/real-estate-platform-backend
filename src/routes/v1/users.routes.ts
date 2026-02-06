@@ -1,10 +1,9 @@
-import { Response, Router } from "express";
-import { AuthenticatedRequest, authenticateUser, can } from "../../middlewares/index.js";
+import { Request, Response, Router } from "express";
 const router = Router();
 
 // Example route handlers
-router.get("/", authenticateUser, can("users", "read"), ((req: AuthenticatedRequest, res: Response) => {
+router.get("/", (req: Request, res: Response) => {
   res.send("Get all users");
-}) as any);
+});
 
 export default router;
