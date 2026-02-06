@@ -4,11 +4,13 @@ Backend service for the Real Estate Platform built with **Node.js**, **TypeScrip
 
 ---
 
+### Note Redis is not in use for now but it is a mandatory dependency and will be use in future for caching
+
 ## 📦 Tech Stack
 
 - **Node.js** (>= 22.x)
 - **TypeScript**
-- **Redis** for now redis is commented out but it is a mandatory dependency and will be use in future
+- **Redis** Note: for now redis is commented out but it is a mandatory dependency and will be use in future
 - **Database** PostgreSQL
 - **Nodemon** (development)
 
