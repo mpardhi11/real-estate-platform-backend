@@ -5,7 +5,6 @@
   "tabWidth": 2,
   "printWidth": 160,
   "arrowParens": "always",
-  "jsxBracketSameLine": false,
   "bracketSpacing": true,
   "jsxSingleQuote": false,
   "endOfLine": "lf",
