@@ -113,6 +113,12 @@ If you bypass these constraints, **expect undefined behavior**.
 
 ---
 
+## Postman Collection
+
+A Postman collection is available in the `docs/postman` directory for documentation and testing of API endpoints.
+
+---
+
 # Developers and Contributors
 
 | [Mohit Pardhi](https://github.com/mohit-pardhi)                          |
