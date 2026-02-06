@@ -12,7 +12,8 @@ const redisClient = new (Redis as any)({
     console.log("Redis connected successfully");
   } catch (error) {
     console.error({ message: "Failed to connect to Redis", error });
-    process.exit(1);
+    // TODO: redis code is commented for now
+    // process.exit(1);
   }
 })();
 

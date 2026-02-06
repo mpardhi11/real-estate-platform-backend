@@ -1,7 +1,6 @@
 import { Request, Response } from "express";
 import { sq } from "../db/index.js";
 import * as authService from "../services/auth.service.js";
-import { storeTokens } from "../services/redis.service.js";
 import * as userService from "../services/user.service.js";
 import { SignUpDTO } from "../types/user.types.js";
 import { dataNotFoundValidator } from "../validators/index.js";
@@ -22,7 +21,8 @@ export async function signUp(req: Request, res: Response): Promise<Response> {
 
     const { accessToken, refreshToken } = await authService.generateTokens({ id: userId, email: user.email, roleId: user.roleId });
     const { roleName, permissions } = await userService.getUserPermissions(user.roleId);
-    await storeTokens(userId, accessToken, refreshToken, { id: userId, email: user.email, roleId: user.roleId, permissions });
+    // TODO: redis code is commented for now
+    // await storeTokens(userId, accessToken, refreshToken, { id: userId, email: user.email, roleId: user.roleId, permissions });
 
     return res.status(201).json({
       status: "success",
@@ -57,7 +57,8 @@ export async function login(req: Request, res: Response): Promise<Response> {
       refreshToken,
     };
 
-    await storeTokens(user.id, accessToken, refreshToken, user);
+    // TODO: redis code is commented for now
+    // await storeTokens(user.id, accessToken, refreshToken, user);
     return res.status(200).json({
       status: "success",
       message: "User logged in successfully",
