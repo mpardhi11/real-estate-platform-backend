@@ -20,7 +20,7 @@ export interface usersAttributes {
   deletedBy?: number;
   createdAt: Date;
   updatedAt: Date;
-  deletedAt?: Date;
+  deletedAt?: Date | null;
 }
 
 export type usersPk = "id";
@@ -60,7 +60,7 @@ export class users extends Model<usersAttributes, usersCreationAttributes> imple
   deletedBy?: number;
   createdAt!: Date;
   updatedAt!: Date;
-  deletedAt?: Date;
+  deletedAt?: Date | null;
 
   /*
   // users belongsTo roles via role_id

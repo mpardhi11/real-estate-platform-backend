@@ -4,7 +4,33 @@ import * as dotenv from "dotenv";
 import { Config } from "../types/config.types.js";
 dotenv.config();
 
-const validateRequiredKeys = ["db.name", "db.user", "db.password", "db.host", "applicationName", "nodeEnv", "morgan.enabled", "morgan.format", "saltRounds"];
+const validateRequiredKeys = [
+  // Application
+  "applicationName",
+
+  // DB
+  "db.host",
+  "db.name",
+  "db.password",
+  "db.user",
+
+  // Morgan
+  "morgan.enabled",
+  "morgan.format",
+  "nodeEnv",
+
+  // Redis
+  "redis.host",
+  "redis.port",
+
+  // Other
+  "saltRounds",
+
+  // JWT
+  "jwt.secret",
+  "jwt.expiresInAccess",
+  "jwt.expiresInRefresh",
+];
 
 const buildConfig = (): Config => ({
   db: {
@@ -23,6 +49,15 @@ const buildConfig = (): Config => ({
     format: process.env.MORGAN_FORMAT || ":remote-addr - :method :url :status :response-time",
   },
   saltRounds: process.env.SALT_ROUNDS ? Number(process.env.SALT_ROUNDS) : NaN,
+  redis: {
+    host: process.env.REDIS_HOST ?? "localhost",
+    port: Number(process.env.REDIS_PORT) || NaN,
+  },
+  jwt: {
+    secret: process.env.JWT_SECRET ?? "",
+    expiresInAccess: parseInt(process.env.JWT_EXPIRES_IN_ACCESS ?? "3600", 10), // Default to 1 hour
+    expiresInRefresh: parseInt(process.env.JWT_EXPIRES_IN_REFRESH ?? "604800", 10), // Default to 7 days
+  },
 });
 
 // -------

@@ -15,4 +15,13 @@ export type Config = {
     format: string;
   };
   saltRounds: number;
+  redis: {
+    host: string;
+    port: number;
+  };
+  jwt: {
+    secret: string;
+    expiresInAccess: number;
+    expiresInRefresh: number;
+  };
 };
